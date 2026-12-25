@@ -1,258 +1,595 @@
 <!doctype html>
 <html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#08090f">
-  <meta name="description" content="Deeraj Monala, software developer in Secunderabad, India. Explore my work in interactive 3D websites, Python applications, IT operations and data analytics.">
-  <title>Deeraj Monala — Software Developer</title>
-  
-  <link rel="stylesheet" href="style.css">
-  <noscript>
-    <style>
-      @media (max-width: 780px) {
-        .menu { display: none; }
-        nav { display: flex; flex-wrap: wrap; gap: 0 16px; padding-block: 6px; }
-        nav a { font-size: 13px; padding: 2px 0; border: 0; }
-        .hero-inner { padding-top: 158px; }
-        html { scroll-padding-top: 145px; }
-      }
-    </style>
-  </noscript>
-  <script src="script.js" defer></script>
-  <script src="portrait.js" defer></script>
-</head>
-<body>
-  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
-    <symbol id="link" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
-    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/></symbol>
-    <symbol id="pin" viewBox="0 0 24 24"><path d="M20 10c0 5-8 12-8 12s-8-7-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="2.8"/></symbol>
-    <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .8a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.55v-2.14c-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.76 0c2.19-1.49 3.16-1.18 3.16-1.18.63 1.59.23 2.76.11 3.05a4.47 4.47 0 0 1 1.19 3.09c0 4.42-2.7 5.39-5.26 5.68.42.36.78 1.05.78 2.12v3.16c0 .31.21.66.8.55A11.5 11.5 0 0 0 12 .8Z"/></symbol>
-    <symbol id="linkedin" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" fill-rule="evenodd" d="M3.6 1.5h16.8a2.1 2.1 0 0 1 2.1 2.1v16.8a2.1 2.1 0 0 1-2.1 2.1H3.6a2.1 2.1 0 0 1-2.1-2.1V3.6a2.1 2.1 0 0 1 2.1-2.1ZM5 9.5V19h3V9.5Zm1.5-4.9a1.72 1.72 0 1 0 0 3.44 1.72 1.72 0 0 0 0-3.44ZM10.25 9.5V19h3v-5.02c0-1.28.46-2.15 1.72-2.15s1.52.9 1.52 2.18V19h3v-5.7c0-2.76-1.27-4.07-3.51-4.07-1.42 0-2.44.81-2.86 1.56V9.5Z"/></symbol>
-    <symbol id="leetcode" viewBox="0 0 24 24"><path d="M15 1.5 4.3 12.1a4.3 4.3 0 0 0 0 6.1l3.1 3a4.5 4.5 0 0 0 6.2 0l2.3-2.2M8 8.3a4.4 4.4 0 0 1 6.2 0l2 2M11 15h10" stroke-width="2.6"/></symbol>
-    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="13" height="13" rx="2.5"/><path d="M15.5 5V4a2 2 0 0 0-2-2H5a3 3 0 0 0-3 3v8.5a2 2 0 0 0 2 2h1"/></symbol>
-    <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M5 19 19 5"/></symbol>
-    <symbol id="expand" viewBox="0 0 24 24"><path d="M4 10V4h6M4 14v6h6M14 4h6v6m0 4v6h-6"/></symbol>
-  </svg>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="header">
-    <div class="wrap bar">
-
-      <nav aria-label="Main" id="nav">
-        <a href="#home" aria-current="location">Home</a>
-        <a href="#about">About</a>
-        <a href="#experience">Experience</a>
-        <a href="#projects">Projects</a>
-        <a href="#skills">Skills</a>
-        <a href="#contact">Contact</a>
-      </nav>
-      <div class="actions">
-        <a class="button resume" href="DeerajMonala_Resume.pdf" target="_blank" rel="noopener" aria-label="Open résumé PDF in a new tab">Resume <svg class="icon"><use href="#link"/></svg></a>
-        <button class="menu" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="nav"><span></span><span></span></button>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Deeraj Monala — Developer &amp; Creative Technologist</title>
+    <meta
+      name="description"
+      content="Deeraj Monala is a developer in Hyderabad, India. Explore interactive web projects, spatial design, Python applications and financial visualisation."
+    />
+    <meta name="theme-color" content="#e9e7df" />
+    <link rel="canonical" href="https://deeraj15.github.io/Deeraj-Monala/" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Deeraj Monala — Developer &amp; Creative Technologist" />
+    <meta
+      property="og:description"
+      content="Selected work across software, interactive 3D environments and financial analysis. Based in Hyderabad, India."
+    />
+    <meta property="og:url" content="https://deeraj15.github.io/Deeraj-Monala/" />
+    <meta property="og:image" content="https://deeraj15.github.io/Deeraj-Monala/assets/cover.png" />
+    <meta
+      property="og:image:alt"
+      content="Deeraj Monala with an architectural illustration crossed by a market line"
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+    <noscript
+      ><style>
+        .switch,
+        .filters,
+        .plan-views,
+        .menu,
+        #replay,
+        .print {
+          display: none;
+        }
+        #home noscript img {
+          width: 100%;
+        }
+        .plan {
+          background: url(assets/neighbourhood.png) center/cover;
+        }
+        #nav {
+          display: flex;
+          flex-wrap: wrap;
+          font-size: 13px;
+          gap: 12px;
+        }
+        header {
+          position: static;
+        }
+        .mast {
+          flex-wrap: wrap;
+          height: auto;
+          padding: 12px 0;
+        }
+      </style></noscript
+    >
+    <script defer src="art.js"></script>
+    <script defer src="script.js"></script>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+      <div class="wrap mast">
+        <a href="#home" class="logo" aria-label="Deeraj Monala home"
+          ><img src="assets/mark.svg" alt="" width="45" height="31" />Deeraj Monala</a
+        >
+        <nav id="nav" aria-label="Main">
+          <a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a
+          ><a href="#experience">Experience</a><a href="#contact">Contact</a>
+        </nav>
+        <a class="resume ext" href="DeerajMonala_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">
+          <i></i><i></i>
+        </button>
       </div>
-    </div>
-    <div class="progress"></div>
-  </header>
-  <main id="main">
-    <section class="hero" id="home" aria-labelledby="name">
-      <div class="wrap hero-inner">
-        <div class="intro">
-          <p class="eyebrow role">Software Developer</p>
-          <h1 id="name">Deeraj<br>Monala<span>.</span></h1>
-          <p class="intro-copy">I build interactive 3D web experiences and Python applications, with a background in IT operations.</p>
-          <div class="cta">
-            <a href="#projects" class="button primary">View projects <svg class="icon down"><use href="#arrow"/></svg></a>
-            <a href="#contact" class="button">Get in touch <svg class="icon"><use href="#link"/></svg></a>
-          </div>
-        </div>
-        <div class="art">
-          <canvas class="stars" aria-hidden="true" width="1010" height="860"></canvas>
-          <div class="portrait">
-            <canvas id="contours" aria-hidden="true"></canvas>
-            <div class="photo"><img src="image.png" alt="Deeraj Monala" width="800" height="800" fetchpriority="high"></div>
-          </div>
-        </div>
-        <div class="hero-meta">
-          <div class="socials">
-            <a href="https://github.com/deeraj15" target="_blank" rel="noopener" aria-label="GitHub"><svg class="icon"><use href="#github"/></svg></a>
-            <a href="https://linkedin.com/in/deeraj-monala" target="_blank" rel="noopener" aria-label="LinkedIn"><svg class="icon"><use href="#linkedin"/></svg></a>
-            <a href="https://leetcode.com/u/DeerajMonala/" target="_blank" rel="noopener" aria-label="LeetCode"><svg class="icon"><use href="#leetcode"/></svg></a>
-            <a href="mailto:naidudheeraj3@gmail.com" aria-label="Email Deeraj"><svg class="icon"><use href="#mail"/></svg></a>
-          </div>
-          <a href="#about" class="scroll"><span class="mouse"></span> More about me</a>
-          <div class="place"><svg class="icon"><use href="#pin"/></svg>Secunderabad, India</div>
-        </div>
-      </div>
-    </section>
-
-    <section class="block" id="about">
-      <div class="wrap split">
-        <div class="heading reveal">
-          <p class="eyebrow">01 / Background</p>
-          <h2>About me<span>.</span></h2>
-          <div class="bio">
-            <p>I’m Deeraj, a software developer from Secunderabad, India. I studied computer science at SR University and got my start building Python applications at LogicWhile.</p>
-            <p>Since then, I’ve helped colleagues troubleshoot their systems at Navsan and used Blender and React at Ashvoy to build a virtual neighbourhood people can explore in a browser.</p>
-          </div>
-        </div>
-        <div class="background reveal">
-          <h3>Education</h3>
-          <p class="school">SR University, Warangal</p>
-          <p>B.Tech in Computer Science Engineering</p>
-          <p class="study">Oct 2022 – May 2026 <span>·</span> CGPA 8.3/10</p>
-          <details>
-            <summary>Certifications <span>05</span></summary>
-            <ul>
-              <li>AWS Certified Cloud Practitioner <span>Amazon Web Services · Dec 2026</span></li>
-              <li>Azure AI Fundamentals <span>Microsoft</span></li>
-              <li>Theory of Computation <span>NPTEL</span></li>
-              <li>Data Structures &amp; Algorithms <span>UC San Diego · Coursera</span></li>
-              <li>Web Development with HTML, CSS &amp; JavaScript <span>IBM</span></li>
-            </ul>
-          </details>
-          <details>
-            <summary>Achievements <span>02</span></summary>
-            <ul>
-              <li>Finalist, Smart India Hackathon 2025<span>Selected as part of a finalist team in the nationwide competition.</span></li>
-              <li>Semi-finalist, ANVESHAN 2024<span>Presented a research project at a convention with 130+ submissions from 35+ universities across South India.</span></li>
-            </ul>
-          </details>
-        </div>
-      </div>
-    </section>
-    <section id="experience" class="block">
-      <div class="wrap split">
-        <div class="heading sticky reveal">
-          <p class="eyebrow">02 / Career</p>
-          <h2>Experience<span>.</span></h2>
-          <a class="text-link" href="DeerajMonala_Resume.pdf" target="_blank" rel="noopener">View full resume <svg class="icon"><use href="#link"/></svg></a>
-        </div>
-        <div class="timeline">
-          <article class="job reveal">
-            <p class="date">Aug 2026 – Oct 2026</p>
-            <h3>Ashvoy</h3>
-            <p class="position">Developer · Virtual Experience Builders</p>
-            <p>I worked on <strong>South Annex</strong>, a 3D real estate experience. I used Blender and React to help visitors explore the master plan, walk through streets and view amenities in their browser.</p>
-            <ul class="tags"><li>Blender</li><li>React</li><li>3D Web</li></ul>
-          </article>
-          <article class="job reveal">
-            <p class="date">Jan 2026 – Apr 2026</p>
-            <h3>Navsan</h3>
-            <p class="position">Software Intern · Hyderabad, hybrid</p>
-            <p>I resolved <strong>50+ service desk tickets</strong> and configured <strong>10+ company laptops</strong>. I also supported account access, OS deployments, software updates and service request workflows.</p>
-            <ul class="tags"><li>Endpoint Central</li><li>Microsoft Entra ID</li><li>Zoho Workplace</li></ul>
-          </article>
-          <article class="job reveal">
-            <p class="date">Jan 2025 – Jul 2025</p>
-            <h3>LogicWhile</h3>
-            <p class="position">Software Development Engineer Intern · Remote</p>
-            <p>I built and refined Python application components on a remote full-stack team. I used object-oriented programming and data structures to implement features and Git to track revisions.</p>
-            <ul class="tags"><li>Python</li><li>OOP</li><li>Git</li></ul>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="projects" class="block">
-      <div class="wrap">
-        <div class="heading reveal">
-          <p class="eyebrow">03 / Portfolio</p>
-          <h2>Selected projects<span>.</span></h2>
-        </div>
-        <article class="project reveal">
-          <a class="visual dashboard" href="assets/dashboard-overview.png" data-preview aria-label="Preview JPMorgan Chase dashboard">
-            <img src="assets/dashboard-overview.png" loading="lazy" width="1156" height="650" alt="JPMorgan Chase dashboard overview with six charts showing financial and stock trends">
-            <span class="enlarge"><svg class="icon"><use href="#expand"/></svg></span>
-          </a>
-          <div class="project-text">
-            <p class="date">Data analytics</p>
-            <h3>JPMorgan Chase <br>Financial Dashboard</h3>
-            <p>I built a Power BI dashboard to compare stock performance with the bank’s financial results from 2023 to 2025. It tracks seven indicators, including annual returns, revenue growth and return on equity.</p>
-            <ul class="tags"><li>Power BI</li><li>DAX</li><li>Excel</li></ul>
-            <div class="links">
-              <a class="text-link" href="assets/dashboard-overview.png" data-preview>Preview dashboard <svg class="icon"><use href="#expand"/></svg></a>
-              <a class="text-link" href="https://github.com/deeraj15/JPMorgan-Financial-Analysis" target="_blank" rel="noopener">GitHub <svg class="icon"><use href="#link"/></svg></a>
+      <div class="progress"></div>
+    </header>
+    <main id="main">
+      <section id="home" class="wrap" aria-labelledby="name">
+        <div class="hero">
+          <div class="intro">
+            <p class="meta role"><i class="sun"></i>Deeraj Monala / Portfolio</p>
+            <h1 id="name">
+              I build <em>worlds</em><br />in browsers.<br />I find <em>stories</em><br />in data<span
+                >.</span
+              >
+            </h1>
+            <p class="lead">
+              I’m Deeraj, a developer and creative technologist working across software, 3D design and
+              financial analysis.
+            </p>
+            <div class="actions">
+              <a class="button" href="#work">Explore work <span aria-hidden="true">↓</span></a>
+              <a href="#about" class="line-link">About me <span aria-hidden="true">↘</span></a>
             </div>
           </div>
-        </article>
-        <article class="project reveal">
-          <div class="visual chat" aria-hidden="true">
-            <div class="chat-window">
-              <div class="chat-top"><svg class="icon"><use href="#mail"/></svg>SecureChatGUI <i></i><i></i><i></i></div>
-              <div class="chat-thread">
-                <div class="chat-in">Ready for the demo?</div>
-                <div class="chat-out">Just connected. Let’s go!</div>
-                <div class="chat-in">Message received ✓</div>
+          <figure class="hero-art" data-mode="portrait">
+            <div class="print" aria-hidden="true">
+              <div class="disc"></div>
+              <div class="face">
+                <img src="image.png" width="800" height="800" alt="" fetchpriority="high" />
               </div>
-              <div class="chat-note"><svg class="icon" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3m-5 4v2"/><rect x="4" y="11" width="16" height="11" rx="2"/></svg>AES-128 · TCP/IP</div>
+              <div class="axis"></div>
+              <span class="plate meta">DM <b>+</b> HYD</span>
+            </div>
+            <svg
+              id="structure"
+              viewBox="0 0 680 570"
+              role="img"
+              aria-label="Deeraj Monala with a neighbourhood drawing and an illustrative market line"
+            ></svg>
+            <noscript
+              ><img
+                src="assets/structure.png"
+                alt="An architectural study of a market trace crossing a city skyline"
+            /></noscript>
+          </figure>
+        </div>
+        <div class="folio">
+          <div class="meta location">
+            <svg
+              width="16"
+              height="16"
+              viewBox="0 0 20 20"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              aria-hidden="true"
+            >
+              <circle cx="10" cy="10" r="9" />
+              <ellipse cx="10" cy="10" rx="4" ry="9" />
+              <path d="M1 10H19" />
+            </svg>
+            Hyderabad, India <time id="clock"></time>
+          </div>
+          <div class="switch meta" role="group" aria-label="Hero illustration">
+            <span>Fig. 01</span><button aria-pressed="true" data-mode="portrait">Portrait</button
+            ><button aria-pressed="false" data-mode="city">Structure</button
+            ><button aria-pressed="false" data-mode="signal">Signal</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="section wrap about">
+        <div class="side">
+          <p class="kicker">01 / About me</p>
+          <span class="about-type" aria-hidden="true">D<em>M</em></span>
+        </div>
+        <div>
+          <h2>Where code meets <em>curiosity.</em></h2>
+          <p>
+            I’m Deeraj, a computer science graduate from SR University. I started with Python applications.
+            At Ashvoy, I worked on a different kind of problem. How do you help someone explore a street
+            before it’s been built?
+          </p>
+          <p>
+            That curiosity follows me into video editing, AI-assisted development and financial analysis. I
+            like figuring out how things work, then finding a clear way for someone else to explore them.
+          </p>
+          <div class="degree">
+            <strong>SR University, Warangal</strong><span>B.Tech in Computer Science Engineering</span
+            ><small>Oct 2022 – May 2026 · CGPA 8.3/10</small>
+          </div>
+          <details id="certificates">
+            <summary>Certifications <small>05</small></summary>
+            <div class="credentials">
+              <a
+                class="credential"
+                href="assets/certificates/aws-cloud-practitioner.pdf"
+                target="_blank"
+                rel="noopener"
+                ><span
+                  >AWS Certified Cloud Practitioner<small>Amazon Web Services · 12 Dec 2026</small></span
+                ><span class="meta">PDF ↗</span></a
+              >
+              <div class="credential">
+                <span>Theory of Computation · Elite<small>NPTEL / IIT Kanpur · Jul – Sep 2024</small></span>
+              </div>
+              <a class="credential" href="assets/certificates/azure-ai.pdf" target="_blank" rel="noopener"
+                ><span>Azure AI Fundamentals<small>Microsoft · 2 Mar 2024</small></span
+                ><span class="meta">PDF ↗</span></a
+              >
+              <a class="credential" href="assets/certificates/algorithms.pdf" target="_blank" rel="noopener"
+                ><span
+                  >Data Structures and Algorithms Specialization<small
+                    >UC San Diego / Coursera · 22 Oct 2023</small
+                  ></span
+                ><span class="meta">PDF ↗</span></a
+              >
+              <a
+                class="credential"
+                href="assets/certificates/web-development.pdf"
+                target="_blank"
+                rel="noopener"
+                ><span
+                  >Introduction to Web Development with HTML, CSS, JavaScript<small
+                    >IBM / Coursera · 22 Oct 2023</small
+                  ></span
+                ><span class="meta">PDF ↗</span></a
+              >
+            </div>
+          </details>
+          <details>
+            <summary>Recognition <small>02</small></summary>
+            <ul>
+              <li>Smart India Hackathon 2025 · Finalist team</li>
+              <li>
+                ANVESHAN 2024 · Semi-finalist. Presented a research project at a convention with 130+
+                submissions from 35+ universities in South India.
+              </li>
+            </ul>
+          </details>
+        </div>
+      </section>
+
+      <section id="work" class="section wrap">
+        <p class="kicker">02 / Project index</p>
+        <div class="work-head">
+          <h2>Selected <em>work.</em></h2>
+          <div class="filters" role="group" aria-label="Filter work">
+            <button data-filter="all" aria-pressed="true">All work</button>
+            <button data-filter="web" aria-pressed="false">Web &amp; 3D</button>
+            <button data-filter="app" aria-pressed="false">Applications</button>
+            <button data-filter="data" aria-pressed="false">Data &amp; finance</button>
+          </div>
+        </div>
+        <span class="sr" id="work-status" role="status"></span>
+
+        <div class="projects">
+          <article id="finance" data-type="data">
+            <div class="caption meta">
+              <span>01 / Business intelligence</span><span>Data period · 2023–2025</span>
+            </div>
+            <div class="feature">
+              <div>
+                <h3>JPMorgan Chase<br /><em>Financial analysis</em></h3>
+                <p class="tools">Power BI / DAX / Excel</p>
+                <p>
+                  I built a dashboard to see how the bank’s business and stock performed side by side. It
+                  covers revenue, net income, total assets, loans and stock performance.
+                </p>
+                <p>
+                  Seven indicators connect annual stock returns with measures such as revenue growth, return
+                  on equity, net profit margin and the loan-to-deposit ratio.
+                </p>
+                <div class="actions">
+                  <a class="line-link" data-preview href="assets/dashboard-overview.png"
+                    >Preview dashboard <span>↗</span></a
+                  ><a
+                    class="ext"
+                    href="https://github.com/deeraj15/JPMorgan-Financial-Analysis"
+                    target="_blank"
+                    rel="noopener"
+                    >GitHub &amp; PBIX</a
+                  >
+                </div>
+              </div>
+              <figure>
+                <a href="assets/dashboard-overview.png" data-preview aria-label="Open dashboard screenshots"
+                  ><img
+                    src="assets/dashboard-overview.png"
+                    width="1156"
+                    height="650"
+                    loading="lazy"
+                    alt="Dashboard overview with stock price, annual returns and bank profitability charts"
+                /></a>
+                <figcaption>Power BI screenshots · Overview / Stock / Financial details</figcaption>
+              </figure>
+            </div>
+          </article>
+
+          <article id="annex" data-type="web">
+            <div class="caption meta">
+              <span>02 / Interactive real estate</span><span>Ashvoy · Aug – Oct 2026</span>
+            </div>
+            <div class="plan">
+              <svg
+                preserveAspectRatio="xMidYMid slice"
+                id="district"
+                viewBox="30 140 730 360"
+                role="img"
+                aria-label="Illustrative neighbourhood with streets, homes and a shared amenity space"
+              ></svg>
+              <div class="plan-label">Concept illustration</div>
+              <div class="plan-title" aria-hidden="true">South<br /><em>Annex.</em></div>
+              <div class="plan-views" role="group" aria-label="Explore the South Annex case study">
+                <button data-place="0" aria-pressed="true">01 Masterplan</button
+                ><button data-place="1" aria-pressed="false">02 Street</button
+                ><button data-place="2" aria-pressed="false">03 Amenities</button>
+              </div>
+            </div>
+            <div class="project-intro">
+              <div>
+                <h3>South Annex</h3>
+                <p class="tools">Blender / React</p>
+              </div>
+              <div>
+                <p>
+                  At Ashvoy, I contributed to a browser-based 3D neighbourhood. I worked on the environments
+                  and interactive views that connect the masterplan to streets and amenities.
+                </p>
+                <p id="case-note" aria-live="polite">
+                  The masterplan gives visitors a sense of how the streets, homes and shared spaces fit
+                  together.
+                </p>
+              </div>
+            </div>
+          </article>
+
+          <article id="attendance" data-type="app">
+            <div class="caption meta"><span>03 / Computer vision</span><span>Student attendance</span></div>
+            <div class="feature">
+              <div>
+                <h3>Pehchaan<br /><em>Smart attendance</em></h3>
+                <p class="tools">Python / Flask / OpenCV / SQLite</p>
+                <p>
+                  I built a Flask portal for student enrolment and attendance records. OpenCV matches faces
+                  against an enrolled set using local binary patterns, then the application records
+                  attendance for the session.
+                </p>
+                <a
+                  class="line-link ext"
+                  href="https://github.com/deeraj15/Pehchaan"
+                  target="_blank"
+                  rel="noopener"
+                  >View source code</a
+                >
+              </div>
+              <div class="scan">
+                <svg viewBox="0 0 200 190" aria-hidden="true">
+                  <defs>
+                    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+                      <circle cx="1" cy="1" r="1.2" fill="#353b34" />
+                    </pattern>
+                  </defs>
+                  <path
+                    fill="url(#dots)"
+                    d="M20 186Q26 156 73 144L76 126Q48 104 52 61Q53 15 100 15T148 61Q152 104 124 126L127 144Q174 156 180 186Z"
+                  />
+                  <path
+                    d="M52 62V31H82M118 31H148V62M52 100V129H82M118 129H148V100"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                  />
+                  <path
+                    d="M76 75L100 67L124 75L100 94ZM76 75L88 107L112 107L124 75M88 107L100 94L112 107"
+                    stroke="#924326"
+                    fill="none"
+                  />
+                  <path class="beam" d="M25 65H175" stroke="#b4512c" stroke-width="2" />
+                </svg>
+                <ol class="meta">
+                  <li>Enrol student</li>
+                  <li>Match face</li>
+                  <li>Log attendance</li>
+                </ol>
+              </div>
+            </div>
+          </article>
+
+          <article id="secure" data-type="app">
+            <div class="caption meta">
+              <span>04 / Desktop application</span><span>One-to-one messaging</span>
+            </div>
+            <div class="feature reverse">
+              <div>
+                <h3>SecureChatGUI</h3>
+                <p class="tools">Python / Tkinter / TCP/IP</p>
+                <p>
+                  I built a desktop chat app with a multithreaded TCP server. The application hashes
+                  passwords with SHA-256, encrypts messages using AES-128-CBC with PKCS7 padding and saves
+                  chat history locally in JSON.
+                </p>
+                <a
+                  class="line-link ext"
+                  href="https://github.com/deeraj15/SecureChatGUI"
+                  target="_blank"
+                  rel="noopener"
+                  >View source code</a
+                >
+              </div>
+              <div class="chat">
+                <div class="meta"><span>Local simulation</span><span id="sim-status">Ready</span></div>
+                <div class="thread" aria-live="polite">
+                  <p>Is the new build ready?</p>
+                  <p>Yes, I’ve just tested it.</p>
+                </div>
+                <div class="chat-controls">
+                  <span class="meta">Client A ⟷ TCP ⟷ Client B</span
+                  ><button id="replay">Replay exchange ↻</button>
+                </div>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section id="skills" class="dark">
+        <div class="section wrap">
+          <p class="kicker">03 / Technical sectors</p>
+          <h2>The Skills <em>Exchange.</em></h2>
+          <div class="exchange">
+            <div id="sectors" role="group" aria-label="Choose a skill sector"></div>
+            <div id="sector-panel">
+              <div class="caption meta"><span id="symbol"></span><span>Illustration · No scores</span></div>
+              <svg
+                id="chart"
+                role="img"
+                aria-label="Decorative sector chart, no numerical performance data"
+                viewBox="0 0 600 200"
+              ></svg>
+              <div aria-live="polite">
+                <h3 id="sector-title"></h3>
+                <p id="sector-text"></p>
+                <p id="sector-tools"></p>
+              </div>
             </div>
           </div>
-          <div class="project-text">
-            <p class="date">Desktop software</p>
-            <h3>SecureChatGUI</h3>
-            <p>I built a desktop app for one-to-one messaging. A multithreaded TCP server handles live conversations, AES-128-CBC encrypts messages and a local JSON file keeps chat history between sessions.</p>
-            <ul class="tags"><li>Python</li><li>Tkinter</li><li>AES</li><li>TCP/IP</li></ul>
-            <div class="links"><a class="text-link" href="https://github.com/deeraj15/SecureChatGUI" target="_blank" rel="noopener">View on GitHub <svg class="icon"><use href="#link"/></svg></a></div>
+          <noscript
+            ><p>
+              Python, JavaScript, React, Blender, Power BI, DAX, Excel, Git, AWS, Azure, Microsoft Entra ID
+              and IT service management.
+            </p></noscript
+          >
+        </div>
+      </section>
+      <section class="section wrap" id="experience">
+        <p class="kicker">04 / Career</p>
+        <h2>Work <em>experience.</em></h2>
+        <div class="jobs">
+          <article>
+            <div class="meta">Aug – Oct 2026</div>
+            <div>
+              <h3>Ashvoy</h3>
+              <strong>Developer · Virtual Experience Builders</strong>
+            </div>
+            <p>
+              I helped turn the South Annex plan into a 3D environment with Blender and React, including
+              interactive views of the neighbourhood and its amenities.
+            </p>
+          </article>
+          <article>
+            <div class="meta">Jan – Apr 2026</div>
+            <div>
+              <h3>Navsan India</h3>
+              <strong>Software Intern · IT Operations</strong>
+            </div>
+            <p>
+              I resolved 50+ service desk tickets and configured 10+ laptops. I supported OS deployment,
+              incident handling and account access with ManageEngine Endpoint Central, Microsoft Entra ID
+              and Zoho Workplace.
+            </p>
+          </article>
+          <article>
+            <div class="meta">Jan – Jul 2025</div>
+            <div>
+              <h3>LogicWhile</h3>
+              <strong>Software Development Engineer Intern</strong>
+            </div>
+            <p>
+              I developed Python components using object-oriented programming and data structures. I worked
+              remotely with the team, using Git to manage feature updates and revisions.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <section id="business" class="section wrap feature">
+        <div>
+          <p class="kicker">05 / Beyond code</p>
+          <h2>Behind the <em>numbers.</em></h2>
+          <p>
+            When a stock moves, I’m curious about the business behind it. How does the company make money?
+            What keeps customers coming back? Can it turn profits into cash?
+          </p>
+          <p>
+            I read income statements for revenue and margins, then look at debt, cash flow and the balance
+            sheet. Those questions led me to compare JPMorgan Chase’s share price with its financial
+            results.
+          </p>
+          <a href="#finance" class="line-link">See the analysis <span>↗</span></a>
+        </div>
+        <figure class="research">
+          <div class="meta">From my dashboard · 2023–2025</div>
+          <div class="crop">
+            <img
+              src="assets/dashboard-overview.png"
+              loading="lazy"
+              width="1156"
+              height="650"
+              alt="Adjusted closing price from my dashboard"
+            />
           </div>
-        </article>
-      </div>
-    </section>
+          <div class="crop">
+            <img
+              src="assets/dashboard-overview.png"
+              width="1156"
+              height="650"
+              loading="lazy"
+              alt="Net profit margin chart from the same dashboard"
+            />
+          </div>
+          <figcaption>Two views of the same company · Share price and net profit margin</figcaption>
+        </figure>
+      </section>
 
-    <section class="block" id="skills">
-      <div class="wrap split">
-        <div class="heading sticky reveal">
-          <p class="eyebrow">04 / Toolkit</p>
-          <h2>Skills<span>.</span></h2>
+      <section class="section wrap" id="bench">
+        <p class="kicker">06 / Capabilities</p>
+        <h2>The <em>workbench.</em></h2>
+        <div class="bench">
+          <div>
+            <i class="build" aria-hidden="true">&lt;/&gt;</i>
+            <h3>Build</h3>
+            <p>Software, automation and AI-assisted product development.</p>
+          </div>
+          <div>
+            <i class="design" aria-hidden="true">Aa</i>
+            <h3>Design</h3>
+            <p>Responsive websites and interactive interfaces.</p>
+          </div>
+          <div>
+            <i class="spatial" aria-hidden="true"></i>
+            <h3>Spatial</h3>
+            <p>Blender environments and browser-based 3D experiences.</p>
+          </div>
+          <div>
+            <i class="motion" aria-hidden="true"></i>
+            <h3>Motion</h3>
+            <p>Video editing, animation and visual storytelling.</p>
+          </div>
+          <div>
+            <i class="analyse" aria-hidden="true"></i>
+            <h3>Analyse</h3>
+            <p>Business intelligence and financial visualisation.</p>
+          </div>
+          <div>
+            <i class="operate" aria-hidden="true"></i>
+            <h3>Operate</h3>
+            <p>Device management, technical support and troubleshooting.</p>
+          </div>
         </div>
-        <dl class="skill-list">
-          <div class="reveal"><dt>Programming</dt><dd>Python, JavaScript, object-oriented programming, data structures and algorithms</dd></div>
-          <div class="reveal"><dt>Web &amp; 3D</dt><dd>React, HTML5, CSS3, Blender</dd></div>
-          <div class="reveal"><dt>Analytics</dt><dd>Power BI, DAX, Excel</dd></div>
-          <div class="reveal"><dt>Cloud &amp; tools</dt><dd>AWS, Azure AI, Git, GitHub, VS Code</dd></div>
-          <div class="reveal"><dt>IT operations</dt><dd>IT service management, incident resolution, ManageEngine Endpoint Central, Microsoft Entra ID, Zoho Workplace</dd></div>
-          <div class="reveal"><dt>Systems &amp; networks</dt><dd>OS deployment, software updates, antivirus, TCP/IP</dd></div>
-        </dl>
-      </div>
-    </section>
+      </section>
 
-    <section class="block contact" id="contact">
-      <canvas class="stars" aria-hidden="true" width="1440" height="750"></canvas>
-      <div class="wrap reveal">
-        <p class="eyebrow">05 / Contact</p>
-        <h2>Let’s talk<span>.</span></h2>
-        <p>Have a project in mind or a role you’d like to discuss?</p>
-        <div class="address">
-          <a id="email" href="mailto:naidudheeraj3@gmail.com">naidudheeraj3@gmail.com</a>
-          <button type="button" id="copy-email" aria-label="Copy email address" title="Copy email address" hidden><svg class="icon"><use href="#copy"/></svg></button>
-          <span class="feedback" role="status"></span>
+      <section class="dark" id="contact">
+        <div class="section wrap">
+          <p class="kicker">07 / Contact</p>
+          <h2>What are you <em>building?</em></h2>
+          <p>I’d love to hear about your project, a role or an idea you’re working through.</p>
+          <div class="address">
+            <a id="email" href="mailto:naidudheeraj3@gmail.com">naidudheeraj3@gmail.com</a
+            ><button id="copy-email" hidden>Copy email</button><span role="status" class="feedback"></span>
+          </div>
+          <div class="actions">
+            <a
+              class="ext"
+              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=naidudheeraj3%40gmail.com&amp;su=Portfolio%20inquiry"
+              target="_blank"
+              rel="noopener"
+              >Open Gmail</a
+            >
+            <a class="ext" href="https://linkedin.com/in/deeraj-monala" target="_blank" rel="noopener"
+              >LinkedIn</a
+            >
+            <a class="ext" href="https://github.com/deeraj15" target="_blank" rel="noopener">GitHub</a>
+            <a class="ext" href="https://leetcode.com/u/DeerajMonala/" target="_blank" rel="noopener"
+              >LeetCode</a
+            >
+            <a class="ext" href="DeerajMonala_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+          </div>
         </div>
-        <div class="cta">
-          <a class="button primary" href="mailto:naidudheeraj3@gmail.com?subject=Portfolio%20inquiry"><svg class="icon"><use href="#mail"/></svg>Open email app</a>
-          <a class="button" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=naidudheeraj3%40gmail.com&amp;su=Portfolio%20inquiry" target="_blank" rel="noopener">Open Gmail <svg class="icon"><use href="#link"/></svg></a>
-        </div>
+      </section>
+    </main>
+    <footer class="dark">
+      <div class="wrap folio">
+        <span>© <span id="year">2026</span> Deeraj Monala</span><a href="#work">Work</a
+        ><a href="#home">Back to top ↑</a>
       </div>
-    </section>
-  </main>
-  <footer>
-    <div class="wrap">
-      <span>© <span id="year">2026</span> Deeraj Monala</span>
-      <div class="links">
-        <a href="https://github.com/deeraj15" target="_blank" rel="noopener">GitHub</a>
-        <a href="https://linkedin.com/in/deeraj-monala" target="_blank" rel="noopener">LinkedIn</a>
-        <a href="https://leetcode.com/u/DeerajMonala/" target="_blank" rel="noopener">LeetCode</a>
+    </footer>
+    <dialog id="preview" aria-labelledby="preview-title">
+      <div class="preview-bar">
+        <h2 id="preview-title">JPMorgan Chase · Screenshots</h2>
+        <button class="close" aria-label="Close preview" autofocus>×</button>
       </div>
-      <a href="#home" class="back">Back to top <svg class="icon up"><use href="#arrow"/></svg></a>
-    </div>
-  </footer>
-  <dialog id="preview" aria-labelledby="preview-title">
-    <div class="preview-bar"><h2 id="preview-title">JPMorgan Chase dashboard</h2><button class="close" type="button" aria-label="Close preview" autofocus><svg class="icon"><use href="#close"/></svg></button></div>
-    <img alt="JPMorgan Chase dashboard overview" src="assets/dashboard-overview.png" loading="lazy">
-    <div class="preview-bar">
-      <button type="button" aria-label="Previous image" class="prev"><svg class="icon left"><use href="#arrow"/></svg></button>
-      <span aria-live="polite"></span>
-      <button type="button" aria-label="Next image" class="next"><svg class="icon"><use href="#arrow"/></svg></button>
-    </div>
-  </dialog>
-</body>
+      <img alt="JPMorgan Chase dashboard overview" src="assets/dashboard-overview.png" loading="lazy" />
+      <div class="preview-bar">
+        <button aria-label="Previous image" class="prev">←</button><span aria-live="polite"></span
+        ><button aria-label="Next image" class="next">→</button>
+      </div>
+    </dialog>
+  </body>
 </html>

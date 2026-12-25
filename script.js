@@ -34,7 +34,7 @@
   matchMedia('(max-width: 760px)').addEventListener('change', () => setMenu(false));
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const art = document.getElementById('structure');
+  const art = document.getElementById('market-art');
   let active = -1;
   let pending = false;
   function updateProgress() {
@@ -173,15 +173,9 @@
       'aria-label',
       signal
         ? 'Illustrative candlesticks and a market trace'
-        : mode === 'city'
-          ? 'Layered towers crossed by an illustrative market line'
-          : 'Deeraj Monala with a neighbourhood drawing and an illustrative market line',
+        : 'Deeraj Monala with an illustrative market line',
     );
-    document.querySelector('.switch span').textContent = signal
-      ? 'Fig. 03'
-      : mode === 'city'
-        ? 'Fig. 02'
-        : 'Fig. 01';
+    document.querySelector('.switch span').textContent = signal ? 'Fig. 02' : 'Fig. 01';
   });
   const hero = document.querySelector('.hero');
   function setFocus(x, y) {
@@ -247,101 +241,256 @@
     );
   });
 
-  // Decorative paths identify sectors. No values, timestamps or proficiency estimates.
+  // Sector positions are editorial landmarks along one illustrative line.
   const sectors = [
+    [
+      'OPS',
+      'IT operations',
+      'Microsoft Entra ID · ManageEngine Endpoint Central · Zoho Workplace · Incident management · IT service management',
+      'I’ve set up laptops, managed account access and resolved service requests for colleagues.',
+      96,
+      232,
+    ],
+    [
+      'CLD',
+      'Cloud & tools',
+      'AWS · Azure AI · Git · GitHub · VS Code',
+      'I use Git to review changes and collaborate. My AWS and Microsoft certifications cover cloud and AI fundamentals.',
+      288,
+      161,
+    ],
     [
       'PY',
       'Programming',
       'Python · JavaScript · Object-oriented programming · Data structures and algorithms',
       'I use Python for application logic, from coordinating chat clients to recording attendance.',
-      [6, 5, 7, 3, 4, 5, 2, 4, 1, 2, 3, 1],
-    ],
-    [
-      'WEB',
-      'Web engineering',
-      'React · HTML · CSS · JavaScript',
-      'I build interfaces that stay usable across different screens, input methods and connection speeds.',
-      [3, 4, 1, 6, 3, 2, 4, 7, 6, 3, 5, 4],
-    ],
-    [
-      '3D',
-      'Creative technology',
-      'Blender · 3D environments · Interactive web experiences · Creative development',
-      'I use Blender and React to connect a spatial environment to the way people move through it.',
-      [5, 3, 2, 3, 6, 7, 3, 1, 3, 4, 6, 3],
+      492,
+      111,
     ],
     [
       'BI',
       'Data & finance',
       'Power BI · DAX · Excel · Financial analysis',
       'I compare financial statements and stock movements, then build reports that let people explore the details.',
-      [7, 4, 5, 2, 6, 5, 4, 3, 5, 3, 1, 2],
+      696,
+      183,
     ],
     [
-      'DEV',
-      'Cloud & tools',
-      'AWS · Azure AI · Git · GitHub · VS Code',
-      'I use Git to review changes and collaborate. My AWS and Microsoft certifications cover cloud and AI fundamentals.',
-      [1, 4, 3, 6, 5, 2, 5, 4, 7, 5, 3, 4],
+      '3D',
+      'Creative technology',
+      'Blender · 3D environments · Interactive web experiences · Creative development',
+      'I use Blender and React to connect a spatial environment to the way people move through it.',
+      888,
+      127,
     ],
     [
-      'OPS',
-      'IT operations',
-      'Microsoft Entra ID · ManageEngine Endpoint Central · Zoho Workplace · Incident management · IT service management',
-      'I’ve set up laptops, managed account access and resolved service requests for colleagues.',
-      [5, 4, 6, 5, 3, 2, 5, 1, 3, 6, 4, 3],
+      'WEB',
+      'Web development',
+      'React · HTML · CSS · JavaScript',
+      'I build interfaces that stay usable across different screens, input methods and connection speeds.',
+      1080,
+      49,
     ],
   ];
-  const sectorList = document.querySelector('#sectors');
+
   const chart = document.querySelector('#chart');
-  function trace(values) {
-    return values.map((y, i) => (i ? 'L' : 'M') + (14 + 52 * i) + ' ' + (13 + 22 * y)).join(' ');
+  const sectorList = document.querySelector('#sectors');
+  const panel = document.querySelector('#sector-panel');
+  const plotArea = chart.parentElement;
+  const line = chart.querySelector('.plot');
+  const fill = chart.querySelector('.fill');
+  const crosshair = plotArea.querySelector('.crosshair');
+  const play = document.querySelector('#market-play');
+  const marketTime = document.querySelector('#market-time');
+  const intradayTime = new Intl.DateTimeFormat('en-GB', {
+    timeZone: 'Asia/Kolkata',
+    timeStyle: 'medium',
+  });
+  const landmarks = sectors.map(([, , , , x, y]) => [x, y]);
+  const turns = [
+    [0, 270],
+    [42, 244],
+    [65, 260],
+    landmarks[0],
+    [141, 257],
+    [194, 190],
+    [234, 219],
+    landmarks[1],
+    [330, 193],
+    [380, 142],
+    [425, 166],
+    landmarks[2],
+    [538, 151],
+    [574, 134],
+    [641, 222],
+    landmarks[3],
+    [742, 212],
+    [797, 154],
+    [835, 170],
+    landmarks[4],
+    [938, 167],
+    [970, 126],
+    [995, 141],
+    [1032, 85],
+    [1050, 105],
+    landmarks[5],
+  ];
+  // Keep every labelled point on the path while adding smaller intraday swings.
+  const points = [turns[0]];
+  for (let i = 1; i < turns.length; i++) {
+    const [x, y] = turns[i - 1];
+    const [endX, endY] = turns[i];
+    const steps = Math.ceil((endX - x) / 5);
+    for (let n = 1; n <= steps; n++) {
+      const t = n / steps;
+      const sway = n === steps ? 0 : (Math.sin(n * 2.7 + i) + Math.sin(n * 1.64 - i)) * 6;
+      points.push([Math.round(x + (endX - x) * t), Math.round(y + (endY - y) * t + sway)]);
+    }
   }
+  // Only the trailing part of the illustration ticks. The six labelled peaks stay fixed.
+  const history = 'M' + points.join('L');
+  const ticks = [61, 64, 77, 69, 83, 89, 78, 82, 92, 87, 76, 67, 73, 64, 71, 88, 81, 87, 79, 74];
+  const [webX] = landmarks.at(-1);
+  const step = (1200 - webX) / ticks.length;
+  let tail = [];
+  let cursor = null;
+  function renderTick(values) {
+    tail = values.map((value, i) => [webX + (i + 1) * step, Math.round(value * 10) / 10]);
+    const path = history + 'L' + tail.join('L');
+    line.setAttribute('d', path);
+    fill.setAttribute('d', path + ' L1200 320 H0Z');
+    plotArea.style.setProperty('--tick', tail.at(-1)[1] / 3.2 + '%');
+    if (cursor > webX) positionCursor(cursor);
+  }
+  renderTick(ticks);
+
   function displaySector(index) {
-    const [symbol, name, tools, context, values] = sectors[index];
+    const [, name, tools, context, x] = sectors[index];
     const button = sectorList.children[index];
     if (button.getAttribute('aria-pressed') === 'true') return;
     select(sectorList, button);
-    document.querySelector('#symbol').textContent = symbol + ' / Sector 0' + (index + 1);
-    document.querySelector('#sector-title').textContent = name;
-    document.querySelector('#sector-text').textContent = context;
-    document.querySelector('#sector-tools').textContent = tools;
-    const path = trace(values);
-    const points = values
-      .map((y, i) => '<circle class="point" cx="' + (14 + 52 * i) + '" cy="' + (13 + 22 * y) + '" r="4"/>')
-      .join('');
-    chart.innerHTML =
-      '<defs><pattern id="grid" width="52" height="40" x="14" patternUnits="userSpaceOnUse"><path stroke="#ffffff35" d="M0 40V0H52" fill="none"/></pattern></defs>' +
-      '<rect width="600" height="200" fill="url(#grid)"/><path fill="#c9f26d0d" d="' +
-      path +
-      'V199H14Z"/>' +
-      '<path class="plot" d="' +
-      path +
-      '" pathLength="1" stroke="#c9f26d" stroke-width="3" fill="none"/>' +
-      points;
+    plotArea.style.setProperty('--cursor', x / 12 + '%');
+    panel.querySelector('#sector-title').textContent = name;
+    panel.querySelector('#sector-text').textContent = context;
+    panel.querySelector('#sector-tools').textContent = tools;
   }
-  sectors.forEach(([ticker, name, , , values], i) => {
+  sectors.forEach(([ticker, name, , , x, y], i) => {
     const row = document.createElement('button');
     row.setAttribute('aria-controls', 'sector-panel');
-    row.innerHTML =
-      '<span class="meta">' +
-      ticker +
-      '</span><span>' +
-      name +
-      '</span><svg viewBox="0 0 600 200" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="10" d="' +
-      trace(values) +
-      '"/></svg>';
+    row.setAttribute('aria-label', name);
+    row.style.left = x / 12 + '%';
+    row.style.top = y / 3.2 + '%';
+    row.innerHTML = '<span class="meta">' + ticker + '</span><span>' + name + '</span>';
     row.addEventListener('click', () => displaySector(i));
     row.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'mouse') displaySector(i);
     });
     row.addEventListener('focus', () => displaySector(i));
     row.addEventListener('keydown', (e) => {
-      if (!['ArrowUp', 'ArrowDown'].includes(e.key)) return;
+      const direction = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -1, ArrowDown: 1 }[e.key];
+      if (!direction) return;
       e.preventDefault();
-      sectorList.children[(i + (e.key === 'ArrowUp' ? -1 : 1) + sectors.length) % sectors.length].focus();
+      sectorList.children[(i + direction + sectors.length) % sectors.length].focus();
     });
     sectorList.append(row);
   });
-  displaySector(0);
+  displaySector(sectors.length - 1);
+
+  // Interpolate between the same vertices used for the SVG so the cursor follows the trace.
+  function positionCursor(x) {
+    cursor = x;
+    const series = x > webX ? [landmarks.at(-1), ...tail] : points;
+    const i = Math.max(
+      1,
+      series.findIndex(([px]) => px >= x),
+    );
+    const [x0, y0] = series[i - 1];
+    const [x1, y1] = series[i];
+    const y = y0 + ((x - x0) / (x1 - x0)) * (y1 - y0);
+    crosshair.style.setProperty('--x', x / 12 + '%');
+    crosshair.style.setProperty('--y', y / 3.2 + '%');
+  }
+  function scrub(event) {
+    if (!event.isPrimary) return;
+    chart.classList.remove('draw-in');
+    const bounds = plotArea.getBoundingClientRect();
+    const x = Math.max(0, Math.min(1200, ((event.clientX - bounds.left) / bounds.width) * 1200));
+    const index = landmarks.reduce(
+      (best, [px], i) => (Math.abs(x - px) < Math.abs(x - landmarks[best][0]) ? i : best),
+      0,
+    );
+    displaySector(index);
+    positionCursor(x);
+    crosshair.hidden = false;
+    plotArea.classList.add('scrubbing');
+  }
+  function clearCursor() {
+    cursor = null;
+    crosshair.hidden = true;
+    plotArea.classList.remove('scrubbing');
+  }
+  plotArea.addEventListener('pointerdown', (event) => {
+    if (!event.isPrimary) return;
+    plotArea.setPointerCapture(event.pointerId);
+    scrub(event);
+  });
+  plotArea.addEventListener('pointermove', scrub);
+  plotArea.addEventListener('pointerup', clearCursor);
+  plotArea.addEventListener('pointercancel', clearCursor);
+  plotArea.addEventListener('pointerleave', clearCursor);
+  plotArea.addEventListener('keydown', clearCursor);
+
+  let timer;
+  let frame;
+  let visible = !('IntersectionObserver' in window);
+  let paused = reduced.matches;
+  let firstView = true;
+  function advance() {
+    marketTime.textContent = intradayTime.format(new Date()) + ' IST';
+    const last = ticks.at(-1);
+    // A bounded random walk keeps the illustrative line below the web development peak.
+    const next = Math.max(60, Math.min(111, last + (83 - last) * 0.22 + (Math.random() - 0.5) * 32));
+    const previous = ticks.slice();
+    ticks.shift();
+    ticks.push(next);
+    const start = performance.now();
+    function draw(now) {
+      const t = Math.min(1, Math.max(0, (now - start) / 260));
+      renderTick(ticks.map((y, i) => previous[i] + (y - previous[i]) * t));
+      if (t < 1) frame = requestAnimationFrame(draw);
+    }
+    frame = requestAnimationFrame(draw);
+  }
+  function syncPlayback() {
+    clearInterval(timer);
+    cancelAnimationFrame(frame);
+    const running = visible && !document.hidden && !paused;
+    plotArea.classList.toggle('running', running);
+    play.classList.toggle('paused', paused);
+    play.title = paused ? 'Play chart animation' : 'Pause chart animation';
+    play.setAttribute('aria-label', play.title);
+    chart.classList.toggle('draw-in', running && firstView);
+    if (visible) firstView = false;
+    if (!running) return;
+    marketTime.textContent = intradayTime.format(new Date()) + ' IST';
+    timer = setInterval(advance, 1000);
+  }
+  play.addEventListener('click', () => {
+    paused = !paused;
+    syncPlayback();
+  });
+  reduced.addEventListener('change', () => {
+    paused = reduced.matches;
+    syncPlayback();
+  });
+  document.addEventListener('visibilitychange', syncPlayback);
+  marketTime.textContent = intradayTime.format(new Date()) + ' IST';
+  syncPlayback();
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      syncPlayback();
+    });
+    observer.observe(plotArea);
+  }
 })();

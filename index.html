@@ -18,10 +18,7 @@
     />
     <meta property="og:url" content="https://deeraj15.github.io/Deeraj-Monala/" />
     <meta property="og:image" content="https://deeraj15.github.io/Deeraj-Monala/assets/cover.png" />
-    <meta
-      property="og:image:alt"
-      content="Deeraj Monala with an architectural illustration crossed by a market line"
-    />
+    <meta property="og:image:alt" content="Deeraj Monala with a copper market line" />
     <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href="assets/mark.svg" type="image/svg+xml" />
     <link rel="stylesheet" href="style.css" />
@@ -32,11 +29,8 @@
         .plan-views,
         .menu,
         #replay,
-        .print {
+        .exchange {
           display: none;
-        }
-        #home noscript img {
-          width: 100%;
         }
         .plan {
           background: url(assets/neighbourhood.png) center/cover;
@@ -64,9 +58,7 @@
     <a class="skip" href="#main">Skip to content</a>
     <header>
       <div class="wrap mast">
-        <a href="#home" class="logo" aria-label="Deeraj Monala home"
-          ><img src="assets/mark.svg" alt="" width="45" height="31" />Deeraj Monala</a
-        >
+        <a href="#home" class="logo" aria-label="Deeraj Monala home">Deeraj Monala</a>
         <nav id="nav" aria-label="Main">
           <a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a
           ><a href="#experience">Experience</a><a href="#contact">Contact</a>
@@ -104,19 +96,13 @@
                 <img src="image.png" width="800" height="800" alt="" fetchpriority="high" />
               </div>
               <div class="axis"></div>
-              <span class="plate meta">DM <b>+</b> HYD</span>
             </div>
             <svg
-              id="structure"
+              id="market-art"
               viewBox="0 0 680 570"
               role="img"
-              aria-label="Deeraj Monala with a neighbourhood drawing and an illustrative market line"
+              aria-label="Deeraj Monala with an illustrative market line"
             ></svg>
-            <noscript
-              ><img
-                src="assets/structure.png"
-                alt="An architectural study of a market trace crossing a city skyline"
-            /></noscript>
           </figure>
         </div>
         <div class="folio">
@@ -138,7 +124,6 @@
           </div>
           <div class="switch meta" role="group" aria-label="Hero illustration">
             <span>Fig. 01</span><button aria-pressed="true" data-mode="portrait">Portrait</button
-            ><button aria-pressed="false" data-mode="city">Structure</button
             ><button aria-pressed="false" data-mode="signal">Signal</button>
           </div>
         </div>
@@ -404,20 +389,49 @@
           <p class="kicker">03 / Technical sectors</p>
           <h2>The Skills <em>Exchange.</em></h2>
           <div class="exchange">
-            <div id="sectors" role="group" aria-label="Choose a skill sector"></div>
-            <div id="sector-panel">
-              <div class="caption meta"><span id="symbol"></span><span>Illustration · No scores</span></div>
-              <svg
-                id="chart"
-                role="img"
-                aria-label="Decorative sector chart, no numerical performance data"
-                viewBox="0 0 600 200"
-              ></svg>
-              <div aria-live="polite">
+            <div class="caption meta">
+              <span>Intraday simulation</span>
+              <span class="chart-hint">↔ Drag to explore</span>
+              <div class="market-controls">
+                <time id="market-time"></time>
+                <button id="market-play" aria-controls="chart" aria-label="Pause chart animation">
+                  <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                    <path class="pause" d="M3 2h3v12H3zM10 2h3v12h-3z" />
+                    <path class="play" d="M4 2l10 6-10 6z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+            <div class="plot-area">
+              <svg id="chart" viewBox="0 0 1200 320" preserveAspectRatio="none" aria-hidden="true">
+                <defs>
+                  <linearGradient id="wash" x2="0%" y2="100%">
+                    <stop stop-color="#c9f26d" stop-opacity=".19" />
+                    <stop offset="1" stop-color="#c9f26d" stop-opacity="0" />
+                  </linearGradient>
+                </defs>
+                <g class="price-line">
+                  <path class="fill" fill="url(#wash)" />
+                  <path
+                    class="plot"
+                    fill="none"
+                    stroke="#c9f26d"
+                    stroke-linejoin="round"
+                    vector-effect="non-scaling-stroke"
+                    stroke-width="2.2"
+                  />
+                </g>
+              </svg>
+              <div class="last-tick" aria-hidden="true"></div>
+              <div class="crosshair" aria-hidden="true" hidden></div>
+              <div id="sectors" role="group" aria-label="Choose a skill on the chart"></div>
+            </div>
+            <div id="sector-panel" aria-live="polite" aria-atomic="true">
+              <div>
                 <h3 id="sector-title"></h3>
-                <p id="sector-text"></p>
                 <p id="sector-tools"></p>
               </div>
+              <p id="sector-text"></p>
             </div>
           </div>
           <noscript
@@ -484,28 +498,23 @@
           </p>
           <a href="#finance" class="line-link">See the analysis <span>↗</span></a>
         </div>
-        <figure class="research">
-          <div class="meta">From my dashboard · 2023–2025</div>
-          <div class="crop">
-            <img
-              src="assets/dashboard-overview.png"
-              loading="lazy"
-              width="1156"
-              height="650"
-              alt="Adjusted closing price from my dashboard"
-            />
-          </div>
-          <div class="crop">
-            <img
-              src="assets/dashboard-overview.png"
-              width="1156"
-              height="650"
-              loading="lazy"
-              alt="Net profit margin chart from the same dashboard"
-            />
-          </div>
-          <figcaption>Two views of the same company · Share price and net profit margin</figcaption>
-        </figure>
+        <aside class="research" aria-label="My financial research checklist">
+          <p class="meta">What I look for</p>
+          <dl>
+            <div>
+              <dt>Revenue</dt>
+              <dd>Is growth coming from price, volume or both?</dd>
+            </div>
+            <div>
+              <dt>Margins</dt>
+              <dd>What does the company keep from each sale?</dd>
+            </div>
+            <div>
+              <dt>Cash flow</dt>
+              <dd>How much cash remains after reinvestment?</dd>
+            </div>
+          </dl>
+        </aside>
       </section>
 
       <section class="section wrap" id="bench">
@@ -585,7 +594,7 @@
         <h2 id="preview-title">JPMorgan Chase · Screenshots</h2>
         <button class="close" aria-label="Close preview" autofocus>×</button>
       </div>
-      <img alt="JPMorgan Chase dashboard overview" src="assets/dashboard-overview.png" loading="lazy" />
+      <img alt="JPMorgan Chase dashboard preview" />
       <div class="preview-bar">
         <button aria-label="Previous image" class="prev">←</button><span aria-live="polite"></span
         ><button aria-label="Next image" class="next">→</button>

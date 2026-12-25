@@ -3,7 +3,6 @@
   const ink = '#1a211d',
     paper = '#edebe2',
     stone = '#c8c9be',
-    lime = '#c9f26d',
     copper = '#b36242';
   const seq = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join('');
   const point = ([x, y, z = 0]) =>
@@ -59,73 +58,8 @@
     );
   }
   const group = (attr, contents) => '<g ' + attr + '>' + contents + '</g>';
-  const shadow = (x, y, w, d) =>
-    face(
-      [
-        [x + w, y],
-        [x + w + 76, y + 23],
-        [x + w + 76, y + d + 23],
-        [x + w, y + d],
-      ],
-      '#2228202b',
-      'none',
-    );
   const plus = (x, y) => '<path d="M' + (x - 6) + ' ' + y + 'h12m-6 -6v12" stroke="' + ink + '"/>';
-  function tower(x, y, z, w, d, floors, pitch, style) {
-    const height = floors * pitch;
-    const pale = style === 'light';
-    let result = box(x, y, z, w, d, height, paper, pale ? '#a3a799' : '#383f38', '#1d241e');
-    // Continuous mullions, floor edges and sun shades.
-    for (let i = 2; i < w; i += 4)
-      result += line(
-        [x + i, y + d, z],
-        [x + i, y + d, z + height],
-        pale ? '#f1f1e8' : '#91978d',
-        pale ? 1.8 : 1,
-      );
-    for (let i = 2; i < d; i += 4)
-      result += line([x + w, y + i, z], [x + w, y + i, z + height], '#74796e', 0.92);
-    for (let i = 0; i < floors; i++) {
-      const k = z + i * pitch;
-      if (style === 'slab' || i % 4 === 0) {
-        result +=
-          face(
-            [
-              [x - 3, y + d + 3, k],
-              [x + w + 3, y + d + 3, k],
-              [x + w + 3, y + d + 3, k + 3],
-              [x - 3, y + d + 3, k + 3],
-            ],
-            paper,
-          ) +
-          face(
-            [
-              [x + w + 3, y - 3, k],
-              [x + w + 3, y + d + 3, k],
-              [x + w + 3, y + d + 3, k + 3],
-              [x + w + 3, y - 3, k + 3],
-            ],
-            '#afb4aa',
-          );
-      } else {
-        result +=
-          line([x, y + d, k], [x + w, y + d, k], ink, 1.55) +
-          line([x + w, y, k], [x + w, y + d, k], '#aaa99b', 0.9);
-      }
-    }
-    result += box(x - 3, y - 3, z + height, w + 6, d + 6, 3, paper, paper, '#83877d');
-    result += tile(x + 3, y + 3, z + height + 3, w - 6, d - 6, '#dadbd0');
-    result += seq(8, (i) =>
-      line(
-        [x + 5, y + 5 + (i * (d - 10)) / 8, z + height + 3],
-        [x + w - 5, y + 5 + (i * (d - 10)) / 8, z + height + 3],
-        '#8e9488',
-        0.48,
-      ),
-    );
-    return result;
-  }
-  const hero = document.querySelector('#structure');
+  const hero = document.querySelector('#market-art');
   const grid = seq(28, (i) => {
     const k = (i - 5) * 20;
     return line([-160, k], [570, k], '#585d53', 0.55) + line([k, -160], [k, 570], '#585d53', 0.55);
@@ -152,43 +86,6 @@
     plus(68, 470) +
     plus(610, 496) +
     '<path d="M59 114v344M610 105v380" stroke="#696e63" stroke-width=".6" stroke-dasharray="2 6"/>';
-  const ground =
-    tile(0, 0, 0, 306, 280, '#d5d6ca70', '#50584b') +
-    tile(12, 10, 1, 267, 243, '#deded4a0') +
-    shadow(15, 82, 97, 107) +
-    shadow(146, 25, 112, 121) +
-    box(25, 30, 0, 250, 198, 8) +
-    box(9, 118, 0, 94, 100, 10) +
-    box(94, 205, 0, 180, 60, 12) +
-    box(282, 107, 0, 26, 119, 7) +
-    seq(7, (i) => line([130, 272 + i * 2, 1], [246, 272 + i * 2, 1]));
-  const skyline =
-    tower(32, 46, 8, 66, 52, 8, 11, 'dark') +
-    tower(146, 25, 8, 112, 121, 12, 11, 'light') +
-    box(145, 24, 143, 114, 123, 17, lime, '#c1ed68', '#9bb858') +
-    tower(160, 25, 160, 98, 104, 13, 10, 'dark') +
-    box(172, 44, 293, 44, 51, 13) +
-    box(174, 56, 306, 10, 15, 8) +
-    line([180, 62, 314], [180, 62, 354], ink, 1.25) +
-    line([191, 72, 306], [191, 72, 331], ink, 1) +
-    tower(19, 96, 11, 100, 93, 12, 12, 'slab') +
-    box(44, 113, 158, 37, 36, 12) +
-    tower(262, 65, 8, 48, 62, 10, 9, 'dark') +
-    tower(213, 152, 9, 72, 67, 7, 12, 'light') +
-    tower(121, 185, 12, 74, 69, 5, 12, 'dark') +
-    box(117, 181, 75, 82, 77, 5, lime, '#afd169', '#729047') +
-    box(139, 196, 80, 21, 29, 9) +
-    box(14, 213, 0, 33, 43, 14) +
-    box(284, 222, 0, 30, 17, 21);
-  const sheet =
-    group(
-      'fill="none" stroke-dasharray="4 4" opacity=".65"',
-      tile(156, 21, 326, 106, 112, 'none') +
-        line([156, 133, 293], [156, 133, 326]) +
-        line([262, 21, 293], [262, 21, 326]) +
-        line([262, 133, 293], [262, 133, 326]) +
-        line([156, 21, 293], [156, 21, 326]),
-    ) + tile(156, 21, 326, 106, 112, '#bfef6440', '#535e3e');
   const path =
     'M25 421 79 373 116 385 149 330 195 346 247 266 276 281 315 224 365 253 399 203 445 219 491 153 531 168 572 108 596 118 644 53';
   const trace =
@@ -252,7 +149,6 @@
     guides +
     registration +
     group('class="bars"', signals) +
-    group('class="buildings"', ground + skyline + sheet) +
     group('class="trend"', trace);
 
   // A concept drawing, independent of the client's original site plan.

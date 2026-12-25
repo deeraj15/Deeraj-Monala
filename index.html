@@ -63,7 +63,30 @@
           <a href="#about">About</a><a href="#work">Work</a><a href="#skills">Skills</a
           ><a href="#experience">Experience</a><a href="#contact">Contact</a>
         </nav>
-        <a class="resume ext" href="DeerajMonala_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        <div class="utilities">
+          <button
+            id="motion-toggle"
+            hidden
+            aria-label="Pause background motion"
+            title="Pause background motion"
+          >
+            <svg viewBox="0 0 32 32" width="30" height="30" aria-hidden="true" fill="currentColor">
+              <circle cx="16" cy="16" r="14" stroke="currentColor" stroke-opacity=".24" fill="none" />
+              <circle
+                class="dial"
+                cx="16"
+                cy="16"
+                r="14"
+                stroke="currentColor"
+                stroke-dasharray="30 58"
+                fill="none"
+              />
+              <path class="pause" d="M12 11h2.5v10H12zM17.5 11H20v10h-2.5z" />
+              <path class="play" d="M13 10l9 6-9 6z" />
+            </svg>
+          </button>
+          <a class="resume ext" href="DeerajMonala_Resume.pdf" target="_blank" rel="noopener">Résumé</a>
+        </div>
         <button class="menu" aria-label="Open navigation" aria-expanded="false" aria-controls="nav">
           <i></i><i></i>
         </button>
@@ -142,7 +165,9 @@
       <section id="about" class="section wrap about">
         <div class="side">
           <p class="kicker">01 / About me</p>
-          <span class="about-type" aria-hidden="true">D<em>M</em></span>
+          <div class="seal" aria-hidden="true">
+            <span class="about-type">D<em>M</em></span>
+          </div>
         </div>
         <div>
           <h2>Where code meets <em>curiosity.</em></h2>
@@ -226,52 +251,47 @@
 
         <div class="projects">
           <article id="finance" data-type="data">
-            <div class="caption meta">
-              <span>01 / Business intelligence</span><span>Data period · 2023–2025</span>
-            </div>
-            <div class="feature">
-              <div>
-                <h3>JPMorgan Chase<br /><em>Financial analysis</em></h3>
-                <p class="tools">Power BI / DAX / Excel</p>
-                <p>
-                  I built a dashboard to see how the bank’s business and stock performed side by side. It
-                  covers revenue, net income, total assets, loans and stock performance.
-                </p>
-                <p>
-                  Seven indicators connect annual stock returns with measures such as revenue growth, return
-                  on equity, net profit margin and the loan-to-deposit ratio.
-                </p>
-                <div class="actions">
-                  <a class="line-link" data-preview href="assets/dashboard-overview.png"
-                    >Preview dashboard <span>↗</span></a
-                  ><a
-                    class="ext"
-                    href="https://github.com/deeraj15/JPMorgan-Financial-Analysis"
-                    target="_blank"
-                    rel="noopener"
-                    >GitHub &amp; PBIX</a
-                  >
-                </div>
+            <a
+              class="cover report"
+              href="assets/dashboard-overview.png"
+              data-preview
+              aria-label="Preview the JPMorgan Chase dashboard screenshots"
+            >
+              <div class="report-window">
+                <div class="window-bar meta"><i></i> Power BI <span>2023 – 2025</span></div>
+                <img
+                  src="assets/dashboard-overview.png"
+                  width="1156"
+                  height="650"
+                  loading="lazy"
+                  alt="Dashboard overview with stock price, annual returns and bank profitability charts"
+                />
               </div>
-              <figure>
-                <a href="assets/dashboard-overview.png" data-preview aria-label="Open dashboard screenshots"
-                  ><img
-                    src="assets/dashboard-overview.png"
-                    width="1156"
-                    height="650"
-                    loading="lazy"
-                    alt="Dashboard overview with stock price, annual returns and bank profitability charts"
-                /></a>
-                <figcaption>Power BI screenshots · Overview / Stock / Financial details</figcaption>
-              </figure>
+              <span class="enlarge" aria-hidden="true">⤢</span>
+            </a>
+            <div class="caption meta">
+              <span>01 / Financial analysis</span><span>Power BI · DAX · Excel</span>
+            </div>
+            <h3>JPMorgan Chase</h3>
+            <p>
+              I built a three-view dashboard to compare the bank’s revenue, profits and lending with its
+              share price and annual returns from 2023 to 2025.
+            </p>
+            <div class="actions">
+              <a class="line-link" data-preview href="assets/dashboard-overview.png"
+                >Preview dashboard <span>↗</span></a
+              >
+              <a
+                class="line-link ext"
+                href="https://github.com/deeraj15/JPMorgan-Financial-Analysis"
+                target="_blank"
+                rel="noopener"
+                >GitHub &amp; PBIX</a
+              >
             </div>
           </article>
-
           <article id="annex" data-type="web">
-            <div class="caption meta">
-              <span>02 / Interactive real estate</span><span>Ashvoy · Aug – Oct 2026</span>
-            </div>
-            <div class="plan">
+            <div class="cover plan" data-place="0">
               <svg
                 preserveAspectRatio="xMidYMid slice"
                 id="district"
@@ -279,105 +299,78 @@
                 role="img"
                 aria-label="Illustrative neighbourhood with streets, homes and a shared amenity space"
               ></svg>
-              <div class="plan-label">Concept illustration</div>
-              <div class="plan-title" aria-hidden="true">South<br /><em>Annex.</em></div>
-              <div class="plan-views" role="group" aria-label="Explore the South Annex case study">
-                <button data-place="0" aria-pressed="true">01 Masterplan</button
-                ><button data-place="1" aria-pressed="false">02 Street</button
-                ><button data-place="2" aria-pressed="false">03 Amenities</button>
-              </div>
+              <div class="plan-label">Concept illustration · Aug – Oct 2026</div>
             </div>
-            <div class="project-intro">
-              <div>
-                <h3>South Annex</h3>
-                <p class="tools">Blender / React</p>
-              </div>
-              <div>
-                <p>
-                  At Ashvoy, I contributed to a browser-based 3D neighbourhood. I worked on the environments
-                  and interactive views that connect the masterplan to streets and amenities.
-                </p>
-                <p id="case-note" aria-live="polite">
-                  The masterplan gives visitors a sense of how the streets, homes and shared spaces fit
-                  together.
-                </p>
-              </div>
+            <div class="caption meta"><span>02 / Interactive 3D</span><span>Blender · React</span></div>
+            <h3>South Annex</h3>
+            <p>
+              At Ashvoy, I helped build a browser-based neighbourhood, connecting the 3D masterplan to
+              street-level views and shared amenities.
+            </p>
+            <div class="plan-views" role="group" aria-label="Explore the South Annex case study">
+              <button data-place="0" aria-pressed="true">Masterplan</button>
+              <button data-place="1" aria-pressed="false">Street</button>
+              <button data-place="2" aria-pressed="false">Amenities</button>
             </div>
+            <p id="case-note" aria-live="polite">
+              The masterplan gives visitors a sense of how the streets, homes and shared spaces fit
+              together.
+            </p>
           </article>
-
           <article id="attendance" data-type="app">
-            <div class="caption meta"><span>03 / Computer vision</span><span>Student attendance</span></div>
-            <div class="feature">
-              <div>
-                <h3>Pehchaan<br /><em>Smart attendance</em></h3>
-                <p class="tools">Python / Flask / OpenCV / SQLite</p>
-                <p>
-                  I built a Flask portal for student enrolment and attendance records. OpenCV matches faces
-                  against an enrolled set using local binary patterns, then the application records
-                  attendance for the session.
-                </p>
-                <a
-                  class="line-link ext"
-                  href="https://github.com/deeraj15/Pehchaan"
-                  target="_blank"
-                  rel="noopener"
-                  >View source code</a
-                >
+            <div class="cover identity" aria-hidden="true">
+              <div class="lanyard"></div>
+              <div class="badge">
+                <div class="slot"></div>
+                <div class="badge-title meta">Student ID <i></i></div>
+                <div class="scan">
+                  <svg viewBox="0 0 200 190" aria-hidden="true">
+                    <defs>
+                      <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
+                        <circle cx="1" cy="1" r="1.2" fill="#353b34" />
+                      </pattern>
+                    </defs>
+                    <path
+                      fill="url(#dots)"
+                      d="M20 186Q26 156 73 144L76 126Q48 104 52 61Q53 15 100 15T148 61Q152 104 124 126L127 144Q174 156 180 186Z"
+                    />
+                    <path
+                      d="M52 62V31H82M118 31H148V62M52 100V129H82M118 129H148V100"
+                      fill="none"
+                      stroke="currentColor"
+                      stroke-width="2"
+                    />
+                    <path
+                      d="M76 75L100 67L124 75L100 94ZM76 75L88 107L112 107L124 75M88 107L100 94L112 107"
+                      stroke="#924326"
+                      fill="none"
+                    />
+                    <path class="beam" d="M25 65H175" stroke="#b4512c" stroke-width="2" />
+                  </svg>
+                  <div class="identity-lines"><b></b><b></b><b></b><b></b><i></i></div>
+                </div>
               </div>
-              <div class="scan">
-                <svg viewBox="0 0 200 190" aria-hidden="true">
-                  <defs>
-                    <pattern id="dots" width="4" height="4" patternUnits="userSpaceOnUse">
-                      <circle cx="1" cy="1" r="1.2" fill="#353b34" />
-                    </pattern>
-                  </defs>
-                  <path
-                    fill="url(#dots)"
-                    d="M20 186Q26 156 73 144L76 126Q48 104 52 61Q53 15 100 15T148 61Q152 104 124 126L127 144Q174 156 180 186Z"
-                  />
-                  <path
-                    d="M52 62V31H82M118 31H148V62M52 100V129H82M118 129H148V100"
-                    fill="none"
-                    stroke="currentColor"
-                    stroke-width="2"
-                  />
-                  <path
-                    d="M76 75L100 67L124 75L100 94ZM76 75L88 107L112 107L124 75M88 107L100 94L112 107"
-                    stroke="#924326"
-                    fill="none"
-                  />
-                  <path class="beam" d="M25 65H175" stroke="#b4512c" stroke-width="2" />
-                </svg>
-                <ol class="meta">
-                  <li>Enrol student</li>
-                  <li>Match face</li>
-                  <li>Log attendance</li>
-                </ol>
-              </div>
+            </div>
+            <div class="caption meta">
+              <span>03 / Computer vision</span><span>Python · Flask · OpenCV</span>
+            </div>
+            <h3>Pehchaan</h3>
+            <p>
+              I built a Flask portal for student enrolment and attendance. OpenCV matches each face against
+              enrolled students and logs attendance for that session.
+            </p>
+            <div class="actions">
+              <a
+                class="line-link ext"
+                href="https://github.com/deeraj15/Pehchaan"
+                target="_blank"
+                rel="noopener"
+                >View source code</a
+              >
             </div>
           </article>
-
           <article id="secure" data-type="app">
-            <div class="caption meta">
-              <span>04 / Desktop application</span><span>One-to-one messaging</span>
-            </div>
-            <div class="feature reverse">
-              <div>
-                <h3>SecureChatGUI</h3>
-                <p class="tools">Python / Tkinter / TCP/IP</p>
-                <p>
-                  I built a desktop chat app with a multithreaded TCP server. The application hashes
-                  passwords with SHA-256, encrypts messages using AES-128-CBC with PKCS7 padding and saves
-                  chat history locally in JSON.
-                </p>
-                <a
-                  class="line-link ext"
-                  href="https://github.com/deeraj15/SecureChatGUI"
-                  target="_blank"
-                  rel="noopener"
-                  >View source code</a
-                >
-              </div>
+            <div class="cover messenger">
               <div class="chat">
                 <div class="meta"><span>Local simulation</span><span id="sim-status">Ready</span></div>
                 <div class="thread" aria-live="polite">
@@ -389,6 +382,23 @@
                   ><button id="replay">Replay exchange ↻</button>
                 </div>
               </div>
+            </div>
+            <div class="caption meta">
+              <span>04 / Desktop app</span><span>Python · Tkinter · TCP/IP</span>
+            </div>
+            <h3>SecureChatGUI</h3>
+            <p>
+              I built a one-to-one chat app with a multithreaded TCP server, password hashing, AES-encrypted
+              messages and a local JSON chat history.
+            </p>
+            <div class="actions">
+              <a
+                class="line-link ext"
+                href="https://github.com/deeraj15/SecureChatGUI"
+                target="_blank"
+                rel="noopener"
+                >View source code</a
+              >
             </div>
           </article>
         </div>
@@ -527,6 +537,14 @@
         </aside>
       </section>
 
+      <div class="tool-strip" aria-hidden="true">
+        <div class="tool-track">
+          <div>
+            <span>React</span><span>Python</span><span>Blender</span><span>Power BI</span>
+            <span>JavaScript</span><span>Git</span><span>CSS</span><span>Excel</span><span>Flask</span>
+          </div>
+        </div>
+      </div>
       <section class="section wrap" id="bench">
         <p class="kicker">06 / Capabilities</p>
         <h2>The <em>workbench.</em></h2>
@@ -570,13 +588,13 @@
           <h2>What are you <em>building?</em></h2>
           <p>I’d love to hear about your project, a role or an idea you’re working through.</p>
           <div class="address">
-            <a id="email" href="mailto:naidudheeraj3@gmail.com">naidudheeraj3@gmail.com</a
+            <a id="email" href="mailto:deerajmonala@gmail.com">deerajmonala@gmail.com</a
             ><button id="copy-email" hidden>Copy email</button><span role="status" class="feedback"></span>
           </div>
           <div class="actions">
             <a
               class="ext"
-              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=naidudheeraj3%40gmail.com&amp;su=Portfolio%20inquiry"
+              href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=deerajmonala%40gmail.com&amp;su=Portfolio%20inquiry"
               target="_blank"
               rel="noopener"
               >Open Gmail</a

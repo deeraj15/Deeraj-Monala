@@ -35,6 +35,86 @@
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const art = document.getElementById('market-art');
+  const engravings = [...document.querySelectorAll('.engraving')];
+  const pauseBackground = document.querySelector('#motion-toggle');
+  const track = document.querySelector('.tool-track');
+  track.append(track.firstElementChild.cloneNode(true));
+  const visibleLayers = new Set();
+  let stopped = false;
+  const still = () => stopped || reduced.matches;
+
+  // Keep the SVG clocks idle outside the viewport. The skills chart has its own control.
+  function syncAmbient() {
+    const idle = still() || document.hidden;
+    document.documentElement.classList.toggle('still', idle);
+    pauseBackground.hidden = reduced.matches;
+    pauseBackground.title = stopped ? 'Resume background motion' : 'Pause background motion';
+    pauseBackground.setAttribute('aria-label', pauseBackground.title);
+    for (const layer of engravings) {
+      const svg = layer.firstElementChild;
+      if (idle || !visibleLayers.has(layer)) svg.pauseAnimations();
+      else svg.unpauseAnimations();
+    }
+  }
+  pauseBackground.addEventListener('click', () => {
+    stopped = !stopped;
+    syncAmbient();
+    requestProgress();
+  });
+  document.addEventListener('visibilitychange', syncAmbient);
+  syncAmbient();
+
+  // The local midpoint is zero, so the artwork settles into its print layout in the centre.
+  function moveEngravings() {
+    if (still()) return;
+    const layers = [...visibleLayers];
+    const bounds = layers.map((layer) => layer.getBoundingClientRect());
+    bounds.forEach(({ top, bottom, height }, i) => {
+      if (bottom <= 0 || top >= innerHeight) return;
+      const flow = (innerHeight - top - bottom) / (innerHeight + height);
+      layers[i].firstElementChild.style.setProperty('--flow', flow.toFixed(4));
+    });
+  }
+
+  // Content is visible by default, including when scripting or motion is disabled.
+  if ('IntersectionObserver' in window) {
+    const views = new IntersectionObserver((entries) => {
+      for (const { target, isIntersecting } of entries) {
+        target.classList.toggle('in-view', isIntersecting);
+        if (!target.classList.contains('engraving')) continue;
+        if (isIntersecting) visibleLayers.add(target);
+        else visibleLayers.delete(target);
+      }
+      syncAmbient();
+      requestProgress();
+    });
+    document.querySelectorAll('.engraving, .tool-strip, .cover').forEach((layer) => views.observe(layer));
+
+    const entrances = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const item = entry.target;
+          if (!still() && !item.matches(':focus-within')) {
+            item.classList.add('entered');
+            const finish = (event) => {
+              if (event.target !== item) return;
+              item.classList.remove('entered');
+              item.removeEventListener('animationend', finish);
+              item.removeEventListener('animationcancel', finish);
+            };
+            item.addEventListener('animationend', finish);
+            item.addEventListener('animationcancel', finish);
+          }
+          entrances.unobserve(entry.target);
+        }
+      },
+      { rootMargin: '0px 0px -6% 0px' },
+    );
+    document
+      .querySelectorAll('#work h2, .cover, .jobs article, .research, .bench > div, #contact h2')
+      .forEach((item) => entrances.observe(item));
+  }
   let active = -1;
   let pending = false;
   function updateProgress() {
@@ -46,13 +126,14 @@
     sections.forEach((section, index) => {
       if (section.getBoundingClientRect().top < threshold) current = index;
     });
+    moveEngravings();
     if (pct > 0.999) current = sections.length - 1;
     if (active !== current) {
       links[active]?.removeAttribute('aria-current');
       links[current]?.setAttribute('aria-current', 'location');
       active = current;
     }
-    if (scrollY < innerHeight * 1.3) {
+    if (!stopped && scrollY < innerHeight * 1.3) {
       art.parentElement.style.setProperty(
         '--travel',
         reduced.matches ? '0px' : Math.round(scrollY * 0.04) + 'px',
@@ -68,6 +149,11 @@
   window.addEventListener('scroll', requestProgress, { passive: true });
   window.addEventListener('resize', requestProgress);
   window.addEventListener('pageshow', requestProgress);
+  reduced.addEventListener('change', () => {
+    syncAmbient();
+    for (const layer of engravings) layer.firstElementChild.style.removeProperty('--flow');
+    requestProgress();
+  });
   document.querySelectorAll('details').forEach((item) => item.addEventListener('toggle', requestProgress));
   document.fonts.ready.then(requestProgress);
   updateProgress();
@@ -184,7 +270,7 @@
     art.parentElement.style.setProperty('--move-y', y + 'px');
   }
   hero.addEventListener('pointermove', (event) => {
-    if (reduced.matches || event.pointerType !== 'mouse') return;
+    if (still() || event.pointerType !== 'mouse') return;
     const rect = hero.getBoundingClientRect();
     setFocus(
       26 * ((event.clientX - rect.left) / rect.width - 0.5),

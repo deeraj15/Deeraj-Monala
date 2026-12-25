@@ -206,3 +206,116 @@
     plan +
     '<path d="M-100 445 330 282 444 332 820 168" stroke="#caee72" stroke-width="3" fill="none" stroke-dasharray="8 4"/>';
 })();
+
+// Fine lines inspired by the geometric engravings on printed currency.
+(() => {
+  const repeat = (count, draw) =>
+    Array.from({ length: count }, (_, i) => draw(i / (count - 1), i)).join('');
+  // Matching Bézier control points let the browser interpolate a whole field as one path.
+  function contours(count, seconds, curve) {
+    const shape = (phase) =>
+      repeat(count, (t) =>
+        curve(t, phase)
+          .map((n) => (typeof n === 'number' ? Math.round(n * 10) / 10 : n))
+          .join(' '),
+      );
+    const a = shape(0);
+    const b = shape(1);
+    return (
+      '<path d="' +
+      a +
+      '"><animate attributeName="d" dur="' +
+      seconds +
+      's" values="' +
+      a +
+      ';' +
+      b +
+      ';' +
+      a +
+      '" repeatCount="indefinite" calcMode="spline" ' +
+      'keySplines=".42 0 .58 1;.42 0 .58 1" keyTimes="0;.5;1"/></path>'
+    );
+  }
+  const wave = contours(38, 11, (t, p) => [
+    'M',
+    -60,
+    170 + t * 250,
+    'C',
+    310 - p * 150,
+    -310 + t * 750 + p * 320,
+    470 + p * 260,
+    680 - t * 890 - p * 280,
+    1060,
+    80 + t * 280 + p * 140,
+  ]);
+  const fan = contours(50, 14, (t, p) => [
+    'M',
+    -50,
+    240 + t * 230 - p * 150,
+    'C',
+    240 + 260 * t,
+    230 - 580 * t + p * 340,
+    480 + 210 * t - 180 * p,
+    710 - 540 * t - p * 200,
+    1070,
+    5 + t * 175 + p * 185,
+  ]);
+  const rosette = repeat(
+    72,
+    (t, i) =>
+      '<ellipse cx="300" cy="231" rx="' +
+      (124 + 13 * Math.cos((i * Math.PI) / 9)).toFixed(2) +
+      '" ry="202" transform="rotate(' +
+      5 * i +
+      ' 300 300)"/>',
+  );
+  const rings = repeat(
+    58,
+    (t) =>
+      '<ellipse cx="300" cy="300" rx="' +
+      (52 + t * 152).toFixed(1) +
+      '" ry="278" transform="rotate(' +
+      (t * 168 - 50).toFixed(1) +
+      ' 300 300)"/>',
+  );
+  const ribbon = contours(56, 12, (t, p) => [
+    'M',
+    -90,
+    450 + 190 * t - p * 170,
+    'C',
+    260 + t * 410 - p * 110,
+    650 - 430 * t,
+    70 + t * 160 + p * 170,
+    -100 + 490 * t,
+    336 + 120 * t - p * 90,
+    55 + 148 * t + p * 50,
+    'C',
+    720 - 270 * t,
+    255 + t * 175 - p * 180,
+    -70 + t * 310 + 130 * p,
+    710 - 400 * t + p * 50,
+    760,
+    355 - t * 240 + p * 130,
+  ]);
+
+  function engrave(selector, drawing, viewBox, className) {
+    const layer = document.createElement('div');
+    layer.className = 'engraving ' + className;
+    layer.setAttribute('aria-hidden', 'true');
+    layer.innerHTML =
+      '<svg viewBox="0 0 ' +
+      viewBox +
+      '" fill="none" stroke="currentColor" focusable="false"><g>' +
+      drawing +
+      '</g></svg>';
+    document.querySelector(selector).prepend(layer);
+    layer.firstElementChild.pauseAnimations();
+  }
+  engrave('#home', wave, '1000 500', 'paper-lines');
+  engrave('#about .seal', rosette, '600 600', 'seal-lines');
+  engrave('#work', fan, '1000 500', 'folio-lines');
+  engrave('#skills', wave, '1000 500', 'exchange-lines');
+  engrave('#experience', fan, '1000 500', 'career-lines');
+  engrave('#business', rings, '600 600', 'ledger-lines');
+  engrave('#contact', ribbon, '700 640', 'closing-lines');
+})();

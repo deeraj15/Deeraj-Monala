@@ -147,7 +147,7 @@
   hero.innerHTML =
     group('class="gridlines" opacity=".28"', grid) +
     guides +
-    registration +
+    group('class="registration"', registration) +
     group('class="bars"', signals) +
     group('class="trend"', trace);
 

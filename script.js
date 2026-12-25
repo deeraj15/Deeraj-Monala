@@ -53,7 +53,10 @@
       active = current;
     }
     if (scrollY < innerHeight * 1.3) {
-      art.style.setProperty('--travel', reduced.matches ? '0px' : Math.round(scrollY * 0.065) + 'px');
+      art.parentElement.style.setProperty(
+        '--travel',
+        reduced.matches ? '0px' : Math.round(scrollY * 0.04) + 'px',
+      );
     }
     progress.style.transform = 'scaleX(' + pct + ')';
   }
@@ -171,16 +174,14 @@
     art.classList.toggle('signal', signal);
     art.setAttribute(
       'aria-label',
-      signal
-        ? 'Illustrative candlesticks and a market trace'
-        : 'Deeraj Monala with an illustrative market line',
+      signal ? 'Illustrative candlesticks and a market trace' : 'Portrait of Deeraj Monala',
     );
     document.querySelector('.switch span').textContent = signal ? 'Fig. 02' : 'Fig. 01';
   });
   const hero = document.querySelector('.hero');
   function setFocus(x, y) {
-    art.style.setProperty('--move-x', x + 'px');
-    art.style.setProperty('--move-y', y + 'px');
+    art.parentElement.style.setProperty('--move-x', x + 'px');
+    art.parentElement.style.setProperty('--move-y', y + 'px');
   }
   hero.addEventListener('pointermove', (event) => {
     if (reduced.matches || event.pointerType !== 'mouse') return;

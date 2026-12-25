@@ -1690,62 +1690,52 @@ h1 span {
   inset: 0;
   background: var(--paper);
   isolation: isolate;
-  transition:
-    opacity 0.46s,
-    transform 0.72s cubic-bezier(0.22, 0.7, 0.15, 1);
+}
+.portrait-crop {
+  position: absolute;
+}
+.disc,
+.face {
+  position: absolute;
+  top: 8%;
+  left: 14.5%;
+  width: 71%;
+  aspect-ratio: 1;
+  border-radius: 50%;
 }
 .disc {
-  position: absolute;
-  inset: 6% 13% 5% 12%;
-  background: var(--lime);
-  border-radius: 50%;
+  background: linear-gradient(125deg, #d7d6ca, #b3b4a9);
+  box-shadow: clamp(-28px, -1.7vw, -13px) 6px 0 var(--lime);
 }
 .disc:before {
   content: '';
   position: absolute;
-  inset: -5%;
+  inset: -7%;
   border-radius: 50%;
   border: 1px dashed #4c514f77;
+  translate: calc(0.5 * var(--move-x, 0px)) calc(0.5 * var(--move-y, 0px));
+  transition: translate 0.45s ease-out;
 }
 .face {
-  clip-path: ellipse(43.6% 43.4% at 49.42% 42.4%);
-  position: absolute;
-  left: 7%;
-  top: 7%;
-  width: 86%;
-  mix-blend-mode: multiply;
-  mask-image: linear-gradient(#000 68%, transparent 97%);
-  filter: grayscale(1) contrast(2);
+  overflow: hidden;
 }
-.face:after {
-  content: '';
-  position: absolute;
-  inset: 0;
-  background: radial-gradient(#fff 1px, transparent 1.2px) 0 0/3px 3px;
-  opacity: 0.33;
+.face img {
+  width: 100%;
+  margin-top: 3%;
+  clip-path: url(#portrait-cutout);
+  filter: grayscale(0.74) sepia(0.19) brightness(0.94) contrast(1.1);
 }
 .axis {
   position: absolute;
   inset: 18% 3% 16% 7%;
   border-block: 1px solid #20231c50;
   rotate: -12deg;
+  translate: calc(-0.6 * var(--move-x, 0px)) calc(var(--travel, 0px) - 0.6 * var(--move-y, 0px));
+  transition: translate 0.45s ease-out;
 }
-.hero-art:not([data-mode='portrait']) .print {
-  opacity: 0;
-  transform: translateY(8%) scale(0.88);
-}
-[data-mode='portrait'] .trend {
-  translate: calc(var(--move-x, 0px) * -0.6) calc(55px + var(--move-y, 0px) + var(--travel, 0px));
-  scale: 1 0.67;
-}
-[data-mode='portrait'] .trend path {
-  stroke-width: 2.8;
-}
-[data-mode='portrait'] .trend path:first-child {
-  stroke-width: 5;
-}
-.hero-art[data-mode='portrait'] .gridlines {
-  opacity: 0.18;
+.hero-art[data-mode='signal'] .print,
+.hero-art[data-mode='portrait'] #market-art > :not(.registration) {
+  display: none;
 }
 .about-type {
   font-size: clamp(140px, 18vw, 292px);
@@ -2059,7 +2049,4 @@ a.credential:hover {
   .plan-views button {
     padding: 6px 4px;
   }
-}
-[data-mode='portrait'] .diagonals {
-  opacity: 0.18;
 }
